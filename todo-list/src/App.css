@@ -1,0 +1,127 @@
+body {
+  background: linear-gradient(135deg, #89f7fe, #66a6ff);
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.app {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  padding: 30px 40px;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  width: 400px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1 {
+  text-align: center;
+  color: #dfca11;
+  margin-bottom: 20px;
+  text-shadow:
+    2px 2px 6px rgba(0, 0, 0, 0.2),
+    0 0 10px rgba(223, 202, 17, 0.5);
+}
+
+/* Form */
+.todo-form {
+  display: flex;
+  gap: 10px;
+}
+
+.todo-form input {
+  flex: 1;
+  padding: 10px;
+  border: 2px solid #0078d7;
+  border-radius: 8px;
+}
+
+.todo-form button {
+  background: #0078d7;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 15px;
+  cursor: pointer;
+}
+
+.todo-form button:hover {
+  background: #005ea2;
+}
+
+/* Scrollable list */
+.todo-list {
+  margin-top: 20px;
+  flex: 1;
+  overflow-y: auto;
+  max-height: 300px; /* ✅ scroll only inside list */
+  padding-right: 5px;
+}
+
+/* Task item */
+.todo-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #eef6ff;
+  padding: 10px 15px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.todo-item:hover {
+  transform: scale(1.02);
+  box-shadow: 0 4px 8px rgba(0, 120, 215, 0.2);
+}
+
+.todo-item.completed span {
+  text-decoration: line-through;
+  color: gray;
+  opacity: 0.7;
+}
+
+.todo-item .left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Buttons */
+.actions button {
+  margin-left: 8px;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+  color: white;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.actions .edit {
+  background: #28a745;
+}
+
+.actions .edit:hover {
+  background: #218838;
+}
+
+.actions .delete {
+  background: #dc3545;
+}
+
+.actions .delete:hover {
+  background: #c82333;
+}
+
+.no-tasks {
+  text-align: center;
+  color: #666;
+}

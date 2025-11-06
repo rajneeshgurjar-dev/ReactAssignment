@@ -1,0 +1,69 @@
+/* src/styles/pages/home.css */
+
+/* --- Layout Controls --- */
+.home-page {
+  padding: 20px;
+  max-width: 1300px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+.home-page .controls {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+/* --- Search and Filter --- */
+.search-input {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #e6e6e6;
+  min-width: 240px;
+}
+
+.category-filter {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.category-filter button {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #e6e6e6;
+  background: #fff;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.category-filter button.active {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+/* --- Product Sections --- */
+.category-block {
+  margin: 32px 0;
+}
+
+.category-title {
+  text-transform: capitalize;
+  margin: 12px 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+/* --- Grid Layout --- */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+  justify-items: center;
+  box-sizing: border-box;
+  width: 100%;
+}

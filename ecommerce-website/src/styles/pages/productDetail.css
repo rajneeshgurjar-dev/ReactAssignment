@@ -1,0 +1,14 @@
+.product-detail-container{
+  display:flex;
+  gap:28px;
+  margin:24px 0;
+  background:var(--card);
+  padding:20px;
+  border-radius:10px;
+  box-shadow:0 4px 20px rgba(11,15,21,0.03);
+}
+.detail-image img{width:320px;height:320px;object-fit:contain}
+.detail-info{flex:1;display:flex;flex-direction:column;gap:12px}
+.detail-price{font-size:20px;color:var(--primary);font-weight:700}
+.detail-category{color:var(--muted);text-transform:capitalize}
+.btn-primary{background:var(--primary);color:#fff;border:0;padding:10px 16px;border-radius:8px;cursor:pointer}
