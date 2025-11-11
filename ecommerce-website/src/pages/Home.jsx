@@ -14,18 +14,24 @@ const Home = () => {
   const filtered = useMemo(() => {
     if (!products) return [];
     let arr = products;
-    if (activeCategory !== "all") arr = arr.filter((p) => p.category === activeCategory);
+
+    if (activeCategory !== "all") {
+      arr = arr.filter((p) => p.category.toLowerCase() === activeCategory.toLowerCase());
+    }
+
     if (search.trim() !== "") {
       const q = search.toLowerCase();
-      arr = arr.filter((p) => p.title.toLowerCase().includes(q) || p.description.toLowerCase().includes(q));
+      arr = arr.filter(
+        (p) => p.title.toLowerCase().includes(q) || p.description.toLowerCase().includes(q)
+      );
     }
+
     return arr;
   }, [products, activeCategory, search]);
 
-  if (pLoading || cLoading) return <Loader />; 
+  if (pLoading || cLoading) return <Loader />;
   if (pError) return <p className="error">Error loading products: {pError.message}</p>;
 
-  // Build category-wise groups from filtered results
   const grouped = filtered.reduce((acc, prod) => {
     (acc[prod.category] = acc[prod.category] || []).push(prod);
     return acc;
@@ -40,11 +46,28 @@ const Home = () => {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
+
         <div className="category-filter">
-          <button className={activeCategory === "all" ? "active" : ""} onClick={() => setActiveCategory("all")}>All</button>
-          {categories && categories.map((c) => (
-            <button key={c} className={activeCategory === c ? "active" : ""} onClick={() => setActiveCategory(c)}>{c}</button>
-          ))}
+          <button
+            className={activeCategory === "all" ? "active" : ""}
+            onClick={() => setActiveCategory("all")}
+          >
+            All
+          </button>
+
+          {categories &&
+            categories.map((c) => {
+              const categoryLower = c.toLowerCase();
+              return (
+                <button
+                  key={c}
+                  className={activeCategory === categoryLower ? "active" : ""}
+                  onClick={() => setActiveCategory(categoryLower)}
+                >
+                  {c}
+                </button>
+              );
+            })}
         </div>
       </section>
 
@@ -56,7 +79,9 @@ const Home = () => {
             <div key={category} className="category-block">
               <h3 className="category-title">{category}</h3>
               <div className="product-grid">
-                {items.map((p) => <ProductCard key={p.id} product={p} />)}
+                {items.map((p) => (
+                  <ProductCard key={p.id} product={p} />
+                ))}
               </div>
             </div>
           ))

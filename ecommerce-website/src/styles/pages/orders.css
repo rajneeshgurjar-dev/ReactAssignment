@@ -1,0 +1,64 @@
+.orders-container {
+  max-width: 900px;
+  margin: auto;
+  padding: 30px 20px;
+}
+
+.orders-container h2 {
+  font-size: 28px;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.order-card {
+  background: #f8fafc;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  margin-bottom: 20px;
+  transition: 0.25s ease;
+}
+
+.order-card:hover {
+  border-color: #2563eb;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.15);
+}
+
+.status-delivered {
+  color: #16a34a;
+  font-weight: 600;
+}
+
+.status-pending {
+  color: #eab308;
+  font-weight: 600;
+}
+
+.view-details-btn {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 2px solid #2563eb;
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.25s;
+}
+
+.view-details-btn:hover {
+  background: #2563eb;
+  color: white;
+}
+.status-pending { 
+  color: #d97706; font-weight: 600; 
+}
+.status-shipped { 
+  color: #2563eb; font-weight: 600; 
+}
+.status-out_for_delivery { 
+  color: #7c3aed; font-weight: 600; 
+}
+.status-delivered { 
+  color: #16a34a; font-weight: 600; 
+}

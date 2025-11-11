@@ -1,21 +1,124 @@
-.app-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:14px 24px;
-  background:#fff;
-  border-bottom:1px solid #e6e6e6;
-  position:sticky;
-  top:0;
-  z-index:10;
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #1976d2; /* Material Blue */
+  color: #fff;
+  padding: 12px 32px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
 }
-.logo{
-  font-weight:700;
-  font-size:20px;
-  color:var(--primary);
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+  letter-spacing: 0.5px;
 }
-.header-right{display:flex;gap:12px;align-items:center}
-.icon-btn{
-  background:transparent;border:0;padding:8px;border-radius:8px;cursor:pointer;font-size:18px;
+
+.logo:hover {
+  color: #e3f2fd;
 }
-.icon-btn:hover{background:#f1f5f9}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.icon-btn {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.icon-btn:hover {
+  color: #bbdefb;
+  transform: scale(1.15);
+}
+
+/* Responsive: for small screens */
+@media (max-width: 600px) {
+  .app-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px 20px;
+  }
+
+  .header-right {
+    margin-top: 8px;
+    gap: 15px;
+  }
+}
+.cart-btn {
+  position: relative;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: red;
+  color: white;
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 50%;
+}
+/* Profile Dropdown Wrapper */
+.profile-menu-wrapper {
+  position: relative;
+}
+
+/* Dropdown Box */
+.profile-dropdown {
+  position: absolute;
+  right: 0;
+  top: 120%;
+  background: white;
+  color: #111;
+  padding: 12px 0;
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+  width: 160px;
+  display: none;  /* hidden by default */
+  flex-direction: column;
+  z-index: 2000;
+}
+
+/* Show dropdown on hover (as requested) */
+.profile-menu-wrapper:hover .profile-dropdown {
+  display: flex;
+}
+
+/* Dropdown links */
+.profile-dropdown a,
+.profile-dropdown button {
+  background: none;
+  border: none;
+  text-align: left;
+  width: 100%;
+  padding: 10px 16px;
+  font-size: 14px;
+  cursor: pointer;
+  color: #1f2937;
+  transition: background 0.25s;
+}
+
+.profile-dropdown a:hover,
+.profile-dropdown button:hover {
+  background: #e3f2fd;
+}
+
+/* Logout button style */
+.logout-btn {
+  color: #d32f2f;
+}
+.logout-btn:hover {
+  background: #ffebee;
+}
